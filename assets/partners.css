@@ -31,3 +31,24 @@
   .uf-partner-caption{gap:7px}
   .uf-partner-name{font-size:16px}
 }
+
+
+/* 6 partners: three columns on desktop, two on tablet, one on phone. */
+.uf-partners-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.uf-partner:nth-child(3n){border-right:0}
+.uf-partner:nth-child(n+4){border-top:1px solid rgba(39,48,83,.19)}
+.uf-partner:nth-child(3n+1){padding-left:0}
+.uf-partner--gsp .uf-partner-logo{max-height:90px}
+.uf-partner-textmark{display:block;color:#757679;text-align:center;font-size:clamp(18px,2vw,27px);font-style:italic;font-weight:600;line-height:1.1;letter-spacing:-.035em}
+.uf-partner-textmark span{display:block}
+@media (max-width:900px) and (min-width:561px){
+  .uf-partner:nth-child(n){border-top:0;border-right:1px solid rgba(39,48,83,.19);padding-left:20px}
+  .uf-partner:nth-child(2n+1){padding-left:0}
+  .uf-partner:nth-child(2n){border-right:0}
+  .uf-partner:nth-child(n+3){border-top:1px solid rgba(39,48,83,.19)}
+}
+@media (max-width:560px){
+  .uf-partner:nth-child(n){border-right:0;border-top:1px solid rgba(39,48,83,.19)}
+  .uf-partner:first-child{border-top:0}
+  .uf-partner-textmark{font-size:clamp(17px,5vw,23px)}
+}
