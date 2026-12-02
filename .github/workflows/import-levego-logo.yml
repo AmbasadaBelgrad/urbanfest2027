@@ -42,35 +42,20 @@ jobs:
               for rect in p.get_image_rects(xref):
                   print("Image",xref,rect)
                   images.append((xref,rect))
-          if start and end:
-              top = start[0].y1
-              bottom = end[0].y0
-              available = [p.rect & box for xref,box in images if box.y0 >= top - 4 and box.y1 <= bottom + 4 and box.width >= 110 and box.height > 14]
-          else:
-              available = []
-          if available:
-              clip = sorted(available,key=lambda r:r.y0)[0]
-              print("Selected native embedded image box",clip)
-          elif start and end and end[0].y0 - start[0].y1 > 35:
-              top = start[0].y1 + 1
-              bottom = end[0].y0 - 1
-              # First of two official badge variants, the white-background option.
-              clip = fitz.Rect(p.rect.width*0.08, top, p.rect.width*0.92, top+(bottom-top)*0.53)
-              print("Selected first official logo from PDF region",clip)
-          else:
-              raise RuntimeError("Cannot safely locate PDF logo: no clear 1.5/1.6 region")
-          pix = p.get_pixmap(matrix=fitz.Matrix(3,3), clip=clip, alpha=False)
-          image = Image.frombytes("RGB",[pix.width,pix.height],pix.samples)
-          bg = Image.new("RGB",image.size,(255,255,255))
-          delta = ImageChops.difference(image,bg)
-          bounds = delta.point(lambda v: 255 if v > 35 else 0).getbbox()
-          if bounds:
-              x0,y0,x1,y1 = bounds
-              pad=10
-              image = image.crop((max(0,x0-pad),max(0,y0-pad),min(image.width,x1+pad),min(image.height,y1+pad)))
-          assert image.width>250 and image.height>35 and image.width/image.height>1.2, "Logo crop unexpectedly small"
+          # Official PDF contains two embedded brand mark images.
+          # Choose the first, white-background variant immediately below section 1.5.
+          assert len(images) >= 2, "Expected two official emblems in the PDF"
+          ref_y = start[0].y1 if start else 250
+          candidates = sorted([(xref,rect) for xref,rect in images if rect.y0 > ref_y],key=lambda t:t[1].y0)
+          assert candidates, "No official mark found below section 1.5"
+          xref, rect = candidates[0]
+          print("Selected official embedded logo",xref,rect)
+          extracted = doc.extract_image(xref)
+          raw = extracted["image"]
+          image = Image.open(io.BytesIO(raw)).convert("RGBA")
+          assert image.width >= 150 and image.height >= 35 and image.width/image.height >= 2, "Unexpected source logo aspect ratio"
           os.makedirs("assets/partners",exist_ok=True)
-          image.save("assets/partners/levego-munkacsoport.png",optimize=True)
+          image.save("assets/partners/levego-munkacsoport.png", optimize=True)
           print("Saved extracted exact PDF logo:",image.size,os.path.getsize("assets/partners/levego-munkacsoport.png"))
       - name: Commit extracted image
         run: |
