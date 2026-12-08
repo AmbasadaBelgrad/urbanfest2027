@@ -1,0 +1,26 @@
+/* Practical session detail pages. */
+.event-volunteer .event-hero h1{max-width:20ch}
+.event-volunteer .event-hero .event-lead{max-width:60ch}
+.session-hero-cta{margin-top:24px}
+.event-volunteer .event-content h2{max-width:24ch}
+.session-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;margin:32px 0;padding-left:24px}
+.session-steps li{padding-left:8px}
+.session-steps h3{font-size:22px;font-weight:500;line-height:1.25;margin:0 0 16px;letter-spacing:-.035em}
+.session-steps p,.session-themes{font-size:17px;line-height:1.6;margin:0}
+.session-themes{border-top:1px solid rgba(39,48,83,.3);padding-top:24px}
+.session-people-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 28px}
+.session-person{min-width:0;border-top:1px solid rgba(39,48,83,.3);padding-top:16px}
+.session-person img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center 25%;border-radius:3px}
+.session-person-copy{padding-top:18px}
+.session-person h3{font-size:24px;font-weight:400;line-height:1.2;letter-spacing:-.035em;margin:0 0 14px}
+.session-person-role{font-size:16px;line-height:1.6;margin:0}
+.session-person-topic{font-size:20px;line-height:1.4;margin:20px 0 0}
+.session-participants .session-team-title{margin:56px 0 24px}
+.session-team-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.session-person--team{display:flex;gap:22px;align-items:flex-start}
+.session-person--team img{width:130px;flex-shrink:0}
+.session-person--team .session-person-copy{padding-top:0}
+.session-organizers{font-size:17px;line-height:1.6;margin:36px 0 0;border-top:1px solid rgba(39,48,83,.3);padding-top:24px}
+.session-registration-note{margin-top:18px!important}
+@media(max-width:850px){.session-people-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.session-steps{grid-template-columns:1fr;gap:24px}.session-team-grid{grid-template-columns:1fr}}
+@media(max-width:520px){.session-people-grid{grid-template-columns:1fr;gap:32px}.session-person img{max-width:360px}.session-person--team img{width:96px}.session-person--team{gap:16px}.session-person h3{font-size:23px}}
