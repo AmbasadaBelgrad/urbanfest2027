@@ -24,3 +24,8 @@
 .session-registration-note{margin-top:18px!important}
 @media(max-width:850px){.session-people-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.session-steps{grid-template-columns:1fr;gap:24px}.session-team-grid{grid-template-columns:1fr}}
 @media(max-width:520px){.session-people-grid{grid-template-columns:1fr;gap:32px}.session-person img{max-width:360px}.session-person--team img{width:96px}.session-person--team{gap:16px}.session-person h3{font-size:23px}}
+
+/* Tighter display crop for Ivan; preserve the source photograph. */
+.session-ivan-frame{aspect-ratio:4/5;overflow:hidden;border-radius:3px}
+.session-ivan-frame img{transform:scale(1.2);transform-origin:52% 50%}
+@media(max-width:520px){.session-ivan-frame{max-width:360px}}
