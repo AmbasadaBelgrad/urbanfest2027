@@ -29,3 +29,5 @@
 .session-ivan-frame{aspect-ratio:4/5;overflow:hidden;border-radius:3px}
 .session-ivan-frame img{transform:scale(1.2);transform-origin:52% 50%}
 @media(max-width:520px){.session-ivan-frame{max-width:360px}}
+
+.session-selection-note{font-size:17px;line-height:1.6;max-width:70ch;margin:-8px 0 28px}
