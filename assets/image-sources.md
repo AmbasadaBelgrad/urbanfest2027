@@ -26,3 +26,9 @@ Konstantin Gladkov resized to 680 px; event photos retain their original 1680 px
 `andras-lukacs-20261128.jpg`: original speaker-supplied file `Lukács András 2025.jpg`, provided by the organiser. Original bytes retained (401 × 357). `optimized/andras-lukacs-20261128-401.webp` is a WebP delivery copy at the same dimensions, without upscaling or generated detail. The existing circular speaker frame provides the crop.
 
 Biography: president of Levegő Munkacsoport / Clean Air Action Group, Hungary, as stated in the speaker correspondence and verified against https://www.levego.hu/magunkrol/elnokseg/ . Topic: myths about transport, following the speaker's proposal in correspondence; no exact lecture title was provided.
+
+## Stefan Janković portrait — 10 December 2026
+
+Speaker-provided `stefan-janković-3307.jpg`, forwarded by Fedor Dokukin on 1 December 2026; the organiser's downloaded copy is the source. Original 7500 × 5002 file retained locally under `site-materials/speakers/originals/stefan-jankovic-3307.jpg`. WebP delivery files are proportional 900 px and 1800 px versions. The circular card applies a presentation crop; no facial retouching, generated details or upscaling.
+
+Speaker-supplied lecture title: **The City Is Not a Prompt**, with abstract and affiliation forwarded on 30 November 2026. The short localized descriptions summarize that abstract. Academic affiliation corroborated at https://isi.f.bg.ac.rs/en/stefan-jankovic-2/ . No time slot or spoken language assigned from the English abstract alone.

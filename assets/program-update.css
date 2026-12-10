@@ -50,3 +50,7 @@
 
 /* Speaker-supplied 401 × 357 portrait: preserve original detail without upscaling. */
 #speakers .andras-portrait{object-position:55% center}
+
+/* Speaker-supplied portrait, 10 December 2026: presentation crop only. */
+#speakers .circle:has(.stefan-portrait){position:relative;background-image:url("/assets/optimized/stefan-jankovic-20261210-1800.webp");background-size:270% auto;background-position:48% top;background-repeat:no-repeat}
+#speakers .stefan-portrait{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;opacity:0}

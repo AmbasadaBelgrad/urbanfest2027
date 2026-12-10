@@ -598,5 +598,23 @@
       }
     ],
     "sizes": "317px"
+  },
+  "stefan-jankovic-3307.jpg": {
+    "original_bytes": 4821536,
+    "variants": [
+      {
+        "src": "/assets/optimized/stefan-jankovic-20261210-900.webp",
+        "width": 900,
+        "height": 600,
+        "bytes": 58960
+      },
+      {
+        "src": "/assets/optimized/stefan-jankovic-20261210-1800.webp",
+        "width": 1800,
+        "height": 1200,
+        "bytes": 163162
+      }
+    ],
+    "sizes": "(max-width: 900px) calc((100vw - 50px) * 1.35), (max-width: 1380px) calc((100vw - 110px) * .675), 856px"
   }
 }
